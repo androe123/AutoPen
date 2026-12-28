@@ -5,63 +5,39 @@
 <title>АвтоРучка</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="fonts.css">
-<script src="jspdf.umd.min.js" defer></script>
+<script src="jspdf.umd.min.js" defer onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';"></script>
   <link rel="stylesheet" href="desktop.css">
 <style>
   :root {
-    --bg-app: #0c0e1a;
-    --bg-panel: #111424;
-    --bg-card: #171b2e;
-    --bg-card-hover: #1d2239;
-    --bg-pill: #232842;
-    --border: #252b47;
-    --border-strong: #343d63;
-    --text: #f1f5f9;
-    --text-muted: #8b93b3;
-    --accent: #6366f1;
-    --accent-hover: #5255e6;
-    --accent-edge: #3e41b8;
-    --accent-soft: rgba(99, 102, 241, 0.16);
-    --green: #16a34a;
-    --green-bright: #22c55e;
-    --green-edge: #117335;
-    --green-soft: rgba(34, 197, 94, 0.16);
-    --green-border: rgba(34, 197, 94, 0.45);
-    --amber: #f59e0b;
-    --amber-edge: #b47306;
-    --amber-soft: rgba(245, 158, 11, 0.15);
-    --amber-border: rgba(245, 158, 11, 0.4);
-    --red: #ef4444;
-    --red-soft: rgba(239, 68, 68, 0.14);
-    --shadow-card: 0 2px 10px rgba(4, 6, 15, 0.28);
+    --bg-app: #111215;
+    --bg-panel: #16181D;
+    --bg-card: #1E2026;
+    --bg-card-hover: #262932;
+    --bg-pill: #262932;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text: #F3F4F6;
+    --text-muted: #A1A1AA;
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-edge: #1D4ED8;
+    --accent-soft: rgba(37, 99, 235, 0.16);
+    --green: #262932;
+    --green-bright: #30343F;
+    --green-edge: rgba(255, 255, 255, 0.12);
+    --green-soft: rgba(255, 255, 255, 0.06);
+    --green-border: rgba(255, 255, 255, 0.12);
+    --amber: #2563EB;
+    --amber-edge: #1D4ED8;
+    --amber-soft: rgba(37, 99, 235, 0.12);
+    --amber-border: rgba(37, 99, 235, 0.3);
+    --red: #EF8278;
+    --red-soft: rgba(239, 130, 120, 0.14);
+    --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.18);
   }
 
-  [data-theme="light"] {
-    --bg-app: #eef1f8;
-    --bg-panel: #f7f9fd;
-    --bg-card: #ffffff;
-    --bg-card-hover: #f8faff;
-    --bg-pill: #eef2ff;
-    --border: #dce2f0;
-    --border-strong: #c4cde3;
-    --text: #0f172a;
-    --text-muted: #64748b;
-    --accent: #4f46e5;
-    --accent-hover: #4338ca;
-    --accent-edge: #312a9e;
-    --accent-soft: rgba(79, 70, 229, 0.1);
-    --green: #15803d;
-    --green-bright: #16a34a;
-    --green-edge: #0f5c2c;
-    --green-soft: rgba(21, 128, 61, 0.12);
-    --green-border: rgba(21, 128, 61, 0.35);
-    --amber: #d97706;
-    --amber-edge: #9a5304;
-    --amber-soft: rgba(217, 119, 6, 0.12);
-    --amber-border: rgba(217, 119, 6, 0.35);
-    --red: #dc2626;
-    --red-soft: rgba(220, 38, 38, 0.1);
-    --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.05);
+  [data-theme="dark"] {
+    color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
@@ -77,23 +53,26 @@
   .shell { display: flex; flex-direction: column; height: 100vh; }
 
   .topbar {
-    height: 54px;
+    position: relative;
+    height: 52px;
     background: var(--bg-panel);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 18px;
+    padding: 0 16px;
     flex-shrink: 0;
     gap: 12px;
+    flex-wrap: nowrap;
+    overflow: visible;
   }
 
   .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
   .brand-logo {
-    width: 28px; height: 28px; border-radius: 7px;
-    background: var(--accent-soft);
-    border: 1px solid rgba(99, 102, 241, 0.35);
-    display: grid; place-items: center; font-size: 14px;
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
   }
   .ver-badge {
     font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px;
@@ -101,7 +80,14 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .top-tabs { display: flex; align-items: center; gap: 6px; }
+  .top-tabs {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
   .top-tab {
     position: relative;
     padding: 7px 12px;
@@ -120,10 +106,10 @@
   .top-tab:hover { color: var(--text); background: var(--bg-card-hover); }
   .top-tab:active { transform: translateY(1px); }
   .top-tab.active {
-    background: var(--bg-card);
-    color: var(--text);
-    border-color: var(--border-strong);
-    box-shadow: 0 1px 0 var(--border);
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: none;
   }
   .tab-dot {
     width: 7px; height: 7px; border-radius: 50%; background: var(--amber);
@@ -168,21 +154,28 @@
     font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
     text-transform: uppercase; color: var(--text-muted); padding: 4px 10px 8px;
   }
-  .nav-list { display: flex; flex-direction: column; gap: 3px; }
+  .nav-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #111215;
+    padding: 4px;
+    border-radius: 10px;
+    gap: 4px;
+  }
   .nav-item {
     width: 100%; background: transparent; color: var(--text-muted);
-    border: 1px solid transparent; border-radius: 8px; padding: 8px 10px;
-    font-size: 13px; font-weight: 600; cursor: pointer; display: flex;
-    align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+    border: 1px solid transparent; border-radius: 7px; padding: 8px 5px;
+    font-size: 12px; font-weight: 600; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; gap: 4px; text-align: center;
     transition: background-color .14s ease, color .14s ease, border-color .14s ease, transform .08s ease;
   }
   .nav-item:hover { background: var(--bg-card); color: var(--text); }
   .nav-item:active { transform: translateY(1px); }
   .nav-item.active {
-    background: var(--bg-card);
-    color: var(--text);
-    border-color: var(--border-strong);
-    box-shadow: inset 3px 0 0 var(--accent);
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: none;
   }
   .nav-left { display: flex; align-items: center; gap: 9px; }
   .nav-count {
@@ -205,13 +198,13 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: var(--green);
-    color: #ffffff;
-    border: 1px solid var(--green-edge);
+    background: #262932;
+    color: var(--text);
+    border: 1px solid var(--border);
     border-bottom-width: 3px;
     transition: background-color .14s ease, transform .08s ease;
   }
-  .save-cta:hover { background: var(--green-bright); color: #051b0d; }
+  .save-cta:hover { background: #30343F; color: var(--text); }
   .save-cta:active { transform: translateY(2px); border-bottom-width: 1px; }
   .save-cta.dirty-pulse {
     outline: 2px solid var(--green-bright);
@@ -235,7 +228,7 @@
     border-bottom-width: 2px;
     transition: background-color .14s ease, color .14s ease, border-color .14s ease, transform .08s ease;
   }
-  .action-tile.reset:hover { background: var(--red-soft); color: var(--red); border-color: rgba(239, 68, 68, 0.4); }
+  .action-tile.reset:hover { background: #30343F; color: var(--text); border-color: var(--border-strong); }
   .action-tile.reset:active { transform: translateY(1px); border-bottom-width: 1px; }
 
   .main-pane { overflow-y: auto; padding: 20px 24px 44px; }
@@ -296,12 +289,12 @@
   textarea {
     width: 100%; min-height: 145px; height: 155px; resize: vertical;
     font-size: 13.5px; line-height: 1.55; padding: 10px 12px;
-    border: 1px solid var(--border); border-radius: 8px; background: var(--bg-app); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); color: var(--text);
     transition: border-color .14s ease;
   }
   select, input[type=text] {
     width: 100%; padding: 8px 10px; font-size: 13px;
-    border: 1px solid var(--border); border-radius: 8px; background: var(--bg-app); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); color: var(--text);
     transition: border-color .14s ease;
   }
   textarea:focus, select:focus, input[type=text]:focus {
@@ -310,7 +303,7 @@
   }
   input[type=color] {
     width: 100%; height: 36px; padding: 3px; border: 1px solid var(--border);
-    border-radius: 8px; background: var(--bg-app); cursor: pointer;
+    border-radius: 8px; background: var(--bg-card); cursor: pointer;
   }
 
   input[type=range] {
@@ -422,12 +415,12 @@
   }
   button.s-btn.green:hover {
     background: var(--green-bright);
-    color: #051b0d;
+    color: var(--text);
   }
 
   button.s-btn.amber {
     background: var(--amber);
-    color: #0c0e1a;
+    color: #fff;
     border-color: var(--amber-edge);
     font-weight: 700;
   }
@@ -493,17 +486,18 @@
   .canvas-wrap { position: relative; width: 100%; user-select: none; touch-action: pan-y; background: #fff; }
   .canvas-wrap.calib-active { touch-action: none; }
   .page-card canvas { width: 100%; display: block; }
+  .canvas-wrap.calib-active canvas { pointer-events: none; }
 
   .crop-box {
-    position: absolute; border: 2px solid #ef4444; background: rgba(99, 102, 241, 0.08);
+    position: absolute; border: 2px solid #2563EB; background: rgba(37, 99, 235, 0.08);
     cursor: move; z-index: 2; touch-action: none;
   }
   .crop-box .handle {
     position: absolute; width: 14px; height: 14px; background: #fff;
-    border: 2px solid #ef4444; border-radius: 3px; z-index: 3; touch-action: none;
+    border: 2px solid #2563EB; border-radius: 3px; z-index: 3; touch-action: none;
     transition: transform .1s ease;
   }
-  .crop-box .handle:active { transform: scale(1.25); background: #ef4444; }
+  .crop-box .handle:active { transform: scale(1.25); background: #2563EB; }
   .crop-box .handle.nw { top: -7px; left: -7px; cursor: nwse-resize; }
   .crop-box .handle.ne { top: -7px; right: -7px; cursor: nesw-resize; }
   .crop-box .handle.sw { bottom: -7px; left: -7px; cursor: nesw-resize; }
@@ -517,12 +511,12 @@
   .mesh-overlay line.drag-line { pointer-events: stroke; cursor: move; }
   .mesh-node {
     position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px;
-    border-radius: 50%; background: #ef4444; border: 2px solid #fff;
+    border-radius: 50%; background: #2563EB; border: 2px solid #fff;
     box-shadow: 0 2px 6px rgba(0,0,0,.45); cursor: grab; pointer-events: auto; z-index: 3; touch-action: none;
     transition: transform .1s ease;
   }
   .mesh-node:active { transform: scale(1.3); cursor: grabbing; }
-  .mesh-node.move-all { background: #6366f1; width: 18px; height: 18px; margin: -9px 0 0 -9px; cursor: move; }
+  .mesh-node.move-all { background: #2563EB; width: 18px; height: 18px; margin: -9px 0 0 -9px; cursor: move; }
 
   .page-bar {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -541,7 +535,7 @@
   .hint-txt { font-size: 12px; color: var(--text-muted); }
 
   .changelog-box {
-    background: var(--bg-app); border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
     padding: 12px; font-size: 12.5px; line-height: 1.5; color: var(--text-muted);
   }
 
@@ -558,17 +552,54 @@
   .update-modal h3 { margin: 0; font-size: 18px; }
   .update-modal p { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
 
-  #toast {
-    position: fixed; right: 18px; bottom: 18px; max-width: 390px;
+  .notification-stack {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    pointer-events: none;
+  }
+  #toast, #dirtyNotice {
+    position: relative;
+    width: max-content;
+    max-width: min(390px, calc(100vw - 36px));
+    max-height: none;
+    margin: 0;
+    overflow: visible;
     background: var(--bg-card); color: var(--text);
     border: 1px solid var(--border-strong);
-    border-left: 4px solid var(--green-bright);
+    border-left: 4px solid var(--border-strong);
     padding: 10px 14px;
     border-radius: 9px; font-size: 12.5px; font-weight: 600; line-height: 1.35;
     opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease;
-    pointer-events: none; z-index: 999; box-shadow: 0 8px 20px rgba(4, 6, 15, 0.45);
+    pointer-events: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+    touch-action: pan-y;
+    user-select: none;
+    display: none;
+    align-items: center;
+    gap: 10px;
   }
-  #toast.show { opacity: 1; transform: translateY(0); }
+  #toast[data-type="error"], #toast[data-type="warning"] { border-left-color: var(--red); }
+  #toast[data-type="success"] { border-left-color: var(--green-bright); }
+  #dirtyNotice[data-type="warning"] { border-left-color: var(--amber); }
+  #dirtyNotice { touch-action: auto; }
+  #dirtyNoticeDismiss {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--red);
+    font: 700 15px/18px Arial, sans-serif;
+    cursor: pointer;
+    flex: 0 0 18px;
+  }
+  #dirtyNoticeDismiss:hover { color: #ef4444; }
+  #toast.show, #dirtyNotice.show { display: flex; opacity: 1; transform: translateY(0); pointer-events: auto; }
   .terms-backdrop[hidden] {
   display: none;
 }
@@ -582,7 +613,6 @@
   justify-content: center;
   padding: 16px;
   background: rgba(12, 14, 20, 0.78);
-  backdrop-filter: blur(4px);
 }
 
 .terms-card {
@@ -590,10 +620,10 @@
   max-width: 460px;
   padding: 20px;
   border-radius: 14px;
-  background: #181a20;
-  color: #f3f4f6;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
 }
 
 .terms-title {
@@ -606,11 +636,11 @@
   margin: 0 0 16px;
   font-size: 14px;
   line-height: 1.5;
-  color: #cbd5e1;
+  color: var(--text-muted);
 }
 
 .terms-link {
-  color: #93c5fd;
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -643,7 +673,7 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  background: #3b82f6;
+  background: var(--accent);
   color: #fff;
 }
 
@@ -652,32 +682,115 @@
   cursor: not-allowed;
 }
 
-  .ai-modal-backdrop {
-    position: fixed; inset: 0; background: rgba(5, 8, 20, 0.74);
-    display: none; align-items: center; justify-content: center; z-index: 1100; padding: 16px;
-    backdrop-filter: blur(3px);
-  }
-  .ai-modal-backdrop.show { display: flex; }
-  .ai-modal {
-    width: 100%; max-width: 480px; background: var(--bg-card); border: 1px solid var(--border-strong);
-    border-radius: 14px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    display: flex; flex-direction: column; gap: 12px;
-  }
-  .ai-modal h3 { margin: 0; font-size: 17px; }
-  .ai-modal p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
-  .ai-field { display: flex; flex-direction: column; gap: 4px; }
-  .ai-field label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-  .ai-field input, .ai-field select {
-    width: 100%; padding: 9px 10px; font-size: 13px;
-    border: 1px solid var(--border); border-radius: 8px;
-    background: var(--bg-app); color: var(--text);
-  }
+.terms-storage-error {
+  margin: 12px 0 0;
+  color: var(--red);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
   .ai-status-txt { font-size: 12.5px; color: var(--text-muted); min-height: 18px; }
   .export-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .export-controls select { width: auto; min-width: 195px; }
+  .settings-backdrop {
+    position: fixed; inset: 0; z-index: 1200; display: none; align-items: center;
+    justify-content: center; padding: 20px; background: rgba(10, 11, 14, .72);
+  }
+  .settings-backdrop.show { display: flex; }
+  .settings-dialog {
+    width: min(760px, 100%); max-height: min(760px, calc(100vh - 40px)); overflow: auto;
+    background: var(--bg-panel); color: var(--text); border: 1px solid var(--border-strong);
+    border-radius: 14px; box-shadow: 0 18px 48px rgba(0, 0, 0, .35);
+  }
+  .settings-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    padding: 20px 22px 16px; border-bottom: 1px solid var(--border);
+  }
+  .settings-head h2 { margin: 0; font-size: 19px; }
+  .settings-head p { margin: 4px 0 0; color: var(--text-muted); font-size: 13px; }
+  .settings-head-actions { display: flex; align-items: center; gap: 8px; }
+  .settings-icon-btn {
+    width: 36px; height: 36px; padding: 0; display: inline-grid; place-items: center;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); color: var(--text);
+    cursor: pointer; font-size: 17px;
+  }
+  .settings-tabs {
+    display: flex; gap: 4px; padding: 12px 22px 0; border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .settings-tab {
+    padding: 9px 12px; white-space: nowrap; border: 0; border-bottom: 2px solid transparent;
+    background: transparent; color: var(--text-muted); cursor: pointer; font: inherit; font-size: 13px;
+  }
+  .settings-tab.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 700; }
+  .settings-content { padding: 20px 22px 22px; }
+  .settings-panel { display: none; }
+  .settings-panel.active { display: flex; flex-direction: column; gap: 14px; }
+  .settings-panel h3 { margin: 0; font-size: 15px; }
+  .settings-panel p { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+  .settings-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .settings-note { padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-muted); font-size: 12.5px; line-height: 1.45; }
+  .settings-check { display: flex; align-items: flex-start; gap: 9px; color: var(--text); font-size: 13px; line-height: 1.45; }
+  .settings-check input { margin-top: 2px; }
+  .settings-field { display: flex; flex-direction: column; gap: 5px; }
+  .settings-field label { color: var(--text-muted); font-size: 12px; font-weight: 600; }
+  .settings-field input, .settings-field select {
+    width: 100%; padding: 9px 10px; font-size: 13px; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--bg-card); color: var(--text);
+  }
+  @media (max-width: 640px) {
+    .settings-backdrop { padding: 10px; }
+    .settings-dialog { max-height: calc(100vh - 20px); }
+    .settings-head, .settings-content { padding-left: 16px; padding-right: 16px; }
+    .settings-tabs { padding-left: 12px; padding-right: 12px; }
+  }
 
 </style>
 <link rel="stylesheet" href="desktop.css">
+<style>
+.shell > .topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 52px;
+  min-height: 52px;
+  flex-wrap: nowrap;
+}
+
+.shell > .topbar > .top-tabs {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.pages-stream .page-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.pages-stream .page-group .section-banner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.pages-stream .page-group .page-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+</style>
 </head>
 <body>
 <div id="terms-modal" class="terms-backdrop" role="dialog" aria-modal="true" aria-labelledby="terms-title" hidden>
@@ -703,6 +816,7 @@
     <div class="terms-actions">
       <button type="button" id="terms-accept-btn" class="terms-btn" disabled>Принять и продолжить</button>
     </div>
+    <p id="terms-storage-error" class="terms-storage-error" role="alert" hidden>Не удалось сохранить подтверждение условий. Проверьте доступ к локальному хранилищу и попробуйте ещё раз.</p>
   </div>
 </div>
 <div class="shell">
@@ -715,7 +829,7 @@
 
   <header class="topbar">
     <div class="brand">
-      <div class="brand-logo">✍️</div>
+      <img class="brand-logo" src="app-icon.png" alt="">
       <span>АвтоРучка</span>
       <span class="ver-badge" id="appVersionBadge">v1.2.2</span>
     </div>
@@ -723,49 +837,167 @@
     <div class="top-tabs">
       <button type="button" class="top-tab active" id="tabPreview">Превью листов</button>
       <button type="button" class="top-tab" id="tabCalib">Границы и сетка</button>
-      <button type="button" class="top-tab" id="tabUpdates">
-        <span>Обновления</span>
-        <span class="tab-dot" id="updateTabDot"></span>
-      </button>
     </div>
 
     <div class="top-actions">
-      <button type="button" class="icon-btn" id="themeToggle">☀️ Светлая</button>
+      <button type="button" class="save-cta" id="btnSave" title="Сохранить настройки (Ctrl+S)">Сохранить</button>
+      <button type="button" class="icon-btn" id="resetAll" title="Сбросить параметры">Сбросить</button>
+      <div class="export-controls" aria-label="Экспорт документа">
+        <select id="exportFormatSelect" aria-label="Формат сохранения">
+          <option value="pdf">PDF</option>
+          <option value="png">PNG</option>
+          <option value="jpg">JPG</option>
+          <option value="txt">TXT</option>
+        </select>
+        <button type="button" class="s-btn accent" id="btnExportChosen">Скачать</button>
+      </div>
+      <button type="button" class="settings-icon-btn top-settings-btn" id="openSettingsBtn" title="Настройки" aria-label="Настройки">⚙</button>
     </div>
   </header>
 
   <div class="workspace">
     <aside class="sidebar">
-      <div>
-        <div class="sidebar-label">Разделы</div>
-        <div class="nav-list">
-          <button type="button" class="nav-item active" data-section="all">
-            <span class="nav-left"><span>⊞</span><span>Все блоки</span></span>
-            <span class="nav-count">4</span>
-          </button>
-          <button type="button" class="nav-item" data-section="text">
-            <span class="nav-left"><span>📝</span><span>Текст</span></span>
-            <span class="nav-count">1</span>
-          </button>
-          <button type="button" class="nav-item" data-section="handwriting">
-            <span class="nav-left"><span>🖋️</span><span>Почерк и чернила</span></span>
-            <span class="nav-count">2</span>
-          </button>
-          <button type="button" class="nav-item" data-section="sheets">
-            <span class="nav-left"><span>📄</span><span>Листы и рамки</span></span>
-            <span class="nav-count">2</span>
-          </button>
-          <button type="button" class="nav-item" data-section="export">
-            <span class="nav-left"><span>📦</span><span>Экспорт</span></span>
-            <span class="nav-count">1</span>
-          </button>
+        <div class="sidebar-navigation">
+          <div class="nav-list" role="tablist" aria-label="Параметры">
+            <button type="button" class="nav-item active" data-section="text" role="tab" aria-selected="true">Текст</button>
+            <button type="button" class="nav-item" data-section="handwriting" role="tab" aria-selected="false">Почерк</button>
+            <button type="button" class="nav-item" data-section="sheets" role="tab" aria-selected="false">Лист</button>
+          </div>
         </div>
-      </div>
 
-      <div class="sidebar-footer">
-        <button type="button" class="save-cta" id="btnSave">💾 Сохранить</button>
-        <button type="button" class="action-tile reset" id="resetAll">↺ Сбросить настройки</button>
-      </div>
+        <div class="cards-grid" id="cardsGrid">
+          <div class="tool-card wide" data-group="text">
+            <div class="card-head">
+              <div class="card-head-left">
+                <div class="card-title-txt">Текст конспекта</div>
+                <div class="card-sub-txt">Автоперенос по страницам, пустая строка = новый абзац</div>
+              </div>
+            </div>
+            <textarea id="textInput" placeholder="Введите или вставьте текст конспекта..."></textarea>
+          </div>
+
+          <div class="tool-card" data-group="handwriting">
+            <div class="card-head">
+              <div class="card-head-left">
+                <div class="card-title-txt">Почерк и наклон</div>
+                <div class="card-sub-txt">Шрифт, размер, интервалы и неровность строк</div>
+              </div>
+            </div>
+
+            <label class="lbl" for="font">Шрифт</label>
+            <select id="font">
+              <option value="Caveat">Caveat</option>
+              <option value="Marck Script">Marck Script</option>
+              <option value="Bad Script">Bad Script</option>
+              <option value="Neucha">Neucha</option>
+              <option value="Kelly Slab">Kelly Slab</option>
+              <option value="Pacifico">Pacifico</option>
+              <option value="Lobster">Lobster</option>
+              <option value="Comforter">Comforter</option>
+              <option value="Shantell Sans">Shantell Sans</option>
+              <option value="Amatic SC">Amatic SC</option>
+            </select>
+
+            <div class="btn-row">
+              <label class="s-btn" style="flex:1">Загрузить свой .ttf / .otf
+                <input type="file" id="fontFile" accept=".ttf,.otf,font/ttf,font/otf">
+              </label>
+            </div>
+
+            <label class="lbl">Размер шрифта <span class="val" id="v-fontSize"></span></label>
+            <input type="range" id="fontSize" min="14" max="60" step="1">
+
+            <label class="lbl">Межбуквенный интервал <span class="val" id="v-spacing"></span></label>
+            <input type="range" id="spacing" min="-2" max="8" step="0.1">
+
+            <label class="lbl">Неровность строк <span class="val" id="v-distortion"></span></label>
+            <input type="range" id="distortion" min="0" max="10" step="0.1">
+
+            <label class="lbl">Отступ абзаца <span class="val" id="v-indent"></span></label>
+            <input type="range" id="indent" min="0" max="150" step="1">
+          </div>
+
+          <div class="tool-card" data-group="handwriting">
+            <div class="card-head">
+              <div class="card-head-left">
+                <div class="card-title-txt">Цвет и прозрачность чернил</div>
+                <div class="card-sub-txt">Оттенок ручки, прозрачность и смешивание</div>
+              </div>
+            </div>
+
+            <label class="lbl" for="ink">Пресет цвета</label>
+            <select id="ink">
+              <option value="#1f3fbf">Синяя шариковая</option>
+              <option value="#0a1f7a">Гелевая (тёмно-синяя)</option>
+              <option value="#1a1a1a">Чёрная</option>
+              <option value="#5b2a86">Фиолетовая</option>
+            </select>
+
+            <label class="lbl" for="inkCustom">Точный цвет</label>
+            <input type="color" id="inkCustom" value="#1f3fbf">
+
+            <label class="lbl">Прозрачность <span class="val" id="v-opacity"></span></label>
+            <input type="range" id="opacity" min="0.2" max="1" step="0.01">
+
+            <div class="check-row">
+              <input type="checkbox" id="multiply">
+              <label for="multiply">Режим Multiply (чернила впитываются в лист)</label>
+            </div>
+          </div>
+
+          <div class="tool-card" data-group="sheets">
+            <div class="card-head">
+              <div class="card-head-left">
+                <div class="card-title-txt">Фотографии страниц</div>
+                <div class="card-sub-txt">Левые и правые листы тетради</div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <label class="s-btn accent" style="flex:1">＋ Левые фото
+                <input type="file" id="filesLeft" accept="image/*" multiple>
+              </label>
+              <label class="s-btn accent" style="flex:1">＋ Правые фото
+                <input type="file" id="filesRight" accept="image/*" multiple>
+              </label>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="alternate" checked>
+              <label for="alternate">Чередовать страницы (начиная с левой)</label>
+            </div>
+
+            <div class="slot-title">Левые страницы (1, 3, 5...)</div>
+            <div class="photos" id="photosLeft"></div>
+
+            <div class="slot-title">Правые страницы (2, 4, 6...)</div>
+            <div class="photos" id="photosRight"></div>
+          </div>
+
+          <div class="tool-card" data-group="sheets">
+            <div class="card-head">
+              <div class="card-head-left">
+                <div class="card-title-txt">Границы и сетка листа</div>
+                <div class="card-sub-txt" id="selectedPhotoHint">Лист: по умолчанию</div>
+              </div>
+            </div>
+
+            <label class="lbl">Тип сетки</label>
+            <div class="seg-group" id="panelWarpSeg" style="width:100%">
+              <button type="button" data-mode="off" style="flex:1">Рамка</button>
+              <button type="button" data-mode="3" style="flex:1">3×3</button>
+              <button type="button" data-mode="4" style="flex:1">4×4</button>
+            </div>
+
+            <label class="lbl">Высота строки <span class="val" id="v-cLine"></span></label>
+            <input type="range" id="cLine" min="16" max="90" step="0.5">
+
+            <div class="btn-row">
+              <button type="button" class="s-btn" id="resetPhotoMesh" style="flex:1">↺ Сбросить лист</button>
+              <button type="button" class="s-btn" id="copyToSameSide" style="flex:1">На все этой стороны</button>
+            </div>
+          </div>
+        </div>
     </aside>
 
     <main class="main-pane" id="mainPane">
@@ -774,167 +1006,24 @@
           <h2 id="paneTitle">Превью конспекта</h2>
           <p id="paneSubtitle">Настраивайте параметры и скачивайте готовые листы в PDF или PNG</p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <button type="button" class="primary-pill-btn" id="fixTextBtn">✨ Исправить текст</button>
-          <button type="button" class="icon-btn" id="openAiSettingsBtn" title="Настройки нейросети (API-ключ)">🤖 API ИИ</button>
-          <button type="button" class="icon-btn" id="undoTextFixBtn" style="display:none" title="Вернуть текст до исправления">↩ Откатить</button>
-        </div>
-      </div>
-
-      <div class="cards-grid" id="cardsGrid">
-        <div class="tool-card wide" data-group="text">
-          <div class="card-head">
-            <div class="card-head-left">
-              <div class="card-title-txt">Текст конспекта</div>
-              <div class="card-sub-txt">Автоперенос по страницам, пустая строка = новый абзац</div>
-            </div>
-          </div>
-          <textarea id="textInput" placeholder="Введите или вставьте текст конспекта..."></textarea>
-        </div>
-
-        <div class="tool-card" data-group="handwriting">
-          <div class="card-head">
-            <div class="card-head-left">
-              <div class="card-title-txt">Почерк и наклон</div>
-              <div class="card-sub-txt">Шрифт, размер, интервалы и неровность строк</div>
-            </div>
-          </div>
-
-          <label class="lbl" for="font">Шрифт</label>
-          <select id="font">
-            <option value="Caveat">Caveat</option>
-            <option value="Marck Script">Marck Script</option>
-            <option value="Bad Script">Bad Script</option>
-            <option value="Neucha">Neucha</option>
-            <option value="Kelly Slab">Kelly Slab</option>
-            <option value="Pacifico">Pacifico</option>
-            <option value="Lobster">Lobster</option>
-            <option value="Comforter">Comforter</option>
-            <option value="Shantell Sans">Shantell Sans</option>
-            <option value="Amatic SC">Amatic SC</option>
-          </select>
-
-          <div class="btn-row">
-            <label class="s-btn" style="flex:1">Загрузить свой .ttf / .otf
-              <input type="file" id="fontFile" accept=".ttf,.otf,font/ttf,font/otf">
-            </label>
-          </div>
-
-          <label class="lbl">Размер шрифта <span class="val" id="v-fontSize"></span></label>
-          <input type="range" id="fontSize" min="14" max="60" step="1">
-
-          <label class="lbl">Межбуквенный интервал <span class="val" id="v-spacing"></span></label>
-          <input type="range" id="spacing" min="-2" max="8" step="0.1">
-
-          <label class="lbl">Неровность строк <span class="val" id="v-distortion"></span></label>
-          <input type="range" id="distortion" min="0" max="10" step="0.1">
-
-          <label class="lbl">Отступ абзаца <span class="val" id="v-indent"></span></label>
-          <input type="range" id="indent" min="0" max="150" step="1">
-        </div>
-
-        <div class="tool-card" data-group="handwriting">
-          <div class="card-head">
-            <div class="card-head-left">
-              <div class="card-title-txt">Цвет и прозрачность чернил</div>
-              <div class="card-sub-txt">Оттенок ручки, прозрачность и смешивание</div>
-            </div>
-          </div>
-
-          <label class="lbl" for="ink">Пресет цвета</label>
-          <select id="ink">
-            <option value="#1f3fbf">Синяя шариковая</option>
-            <option value="#0a1f7a">Гелевая (тёмно-синяя)</option>
-            <option value="#1a1a1a">Чёрная</option>
-            <option value="#5b2a86">Фиолетовая</option>
-          </select>
-
-          <label class="lbl" for="inkCustom">Точный цвет</label>
-          <input type="color" id="inkCustom" value="#1f3fbf">
-
-          <label class="lbl">Прозрачность <span class="val" id="v-opacity"></span></label>
-          <input type="range" id="opacity" min="0.2" max="1" step="0.01">
-
-          <div class="check-row">
-            <input type="checkbox" id="multiply">
-            <label for="multiply">Режим Multiply (чернила впитываются в лист)</label>
-          </div>
-        </div>
-
-        <div class="tool-card" data-group="sheets">
-          <div class="card-head">
-            <div class="card-head-left">
-              <div class="card-title-txt">Фотографии страниц</div>
-              <div class="card-sub-txt">Левые и правые листы тетради</div>
-            </div>
-          </div>
-
-          <div class="btn-row">
-            <label class="s-btn accent" style="flex:1">＋ Левые фото
-              <input type="file" id="filesLeft" accept="image/*" multiple>
-            </label>
-            <label class="s-btn accent" style="flex:1">＋ Правые фото
-              <input type="file" id="filesRight" accept="image/*" multiple>
-            </label>
-          </div>
-
-          <div class="check-row">
-            <input type="checkbox" id="alternate" checked>
-            <label for="alternate">Чередовать страницы (начиная с левой)</label>
-          </div>
-
-          <div class="slot-title">Левые страницы (1, 3, 5...)</div>
-          <div class="photos" id="photosLeft"></div>
-
-          <div class="slot-title">Правые страницы (2, 4, 6...)</div>
-          <div class="photos" id="photosRight"></div>
-        </div>
-
-        <div class="tool-card" data-group="sheets">
-          <div class="card-head">
-            <div class="card-head-left">
-              <div class="card-title-txt">Границы и сетка листа</div>
-              <div class="card-sub-txt" id="selectedPhotoHint">Лист: по умолчанию</div>
-            </div>
-          </div>
-
-          <label class="lbl">Тип сетки</label>
-          <div class="seg-group" id="panelWarpSeg" style="width:100%">
-            <button type="button" data-mode="off" style="flex:1">Рамка</button>
-            <button type="button" data-mode="3" style="flex:1">3×3</button>
-            <button type="button" data-mode="4" style="flex:1">4×4</button>
-          </div>
-
-          <label class="lbl">Высота строки <span class="val" id="v-cLine"></span></label>
-          <input type="range" id="cLine" min="16" max="90" step="0.5">
-
-          <div class="btn-row">
-            <button type="button" class="s-btn" id="resetPhotoMesh" style="flex:1">↺ Сбросить лист</button>
-            <button type="button" class="s-btn" id="copyToSameSide" style="flex:1">На все этой стороны</button>
-          </div>
-        </div>
-
-        <div class="tool-card wide" data-group="export">
-          <div class="card-head">
-            <div class="card-head-left">
-              <div class="card-title-txt">Сохранение файла</div>
-              <div class="card-sub-txt">Выберите нужный формат файла для экспорта конспекта</div>
-            </div>
-            <div class="export-controls">
-              <select id="exportFormatSelect" aria-label="Формат сохранения">
-                <option value="pdf">PDF-документ (.pdf — все листы)</option>
-                <option value="png">Изображения PNG (.png — все листы)</option>
-                <option value="jpg">Изображения JPG (.jpg — все листы)</option>
-                <option value="txt">Текст конспекта (.txt)</option>
-              </select>
-              <button type="button" class="s-btn accent" id="btnExportChosen">⬇ Скачать файл</button>
-            </div>
-          </div>
+        <div class="pane-actions">
+          <button type="button" class="primary-pill-btn" id="fixTextBtn">Исправить текст</button>
+          <button type="button" class="icon-btn" id="undoTextFixBtn" style="display:none" title="Вернуть текст до исправления">Откатить</button>
         </div>
       </div>
 
       <div class="pages-stream" id="preview"></div>
     </main>
+  </div>
+  <div class="notification-stack" id="notificationStack">
+    <div id="toast" role="status" aria-live="polite">
+      <span id="toastMessage">Обновление актуально</span>
+      <button type="button" id="toastDismiss" aria-label="Закрыть уведомление" title="Закрыть">×</button>
+    </div>
+    <div id="dirtyNotice" role="status" aria-live="polite" data-type="warning">
+      <span>⚠ Изменения могут быть не применены, если не нажать «Сохранить»</span>
+      <button type="button" id="dirtyNoticeDismiss" aria-label="Закрыть уведомление" title="Закрыть">×</button>
+    </div>
   </div>
 </div>
 
@@ -953,60 +1042,101 @@
 </div>
 
 
-<div class="ai-modal-backdrop" id="aiSettingsModal">
-  <div class="ai-modal">
-    <h3>🤖 Настройка нейросети для проверки текста</h3>
-    <p>Укажите API-ключ для нейросети. Если ключ не задан, кнопка «Исправить текст» бесплатно проверяет текст через Яндекс Спеллер (без ключа) или встроенным офлайн-корректором.</p>
-
-    <div class="ai-field">
-      <label for="aiProviderPreset">Провайдер (быстрый выбор)</label>
-      <select id="aiProviderPreset">
-        <option value="openai">OpenAI (gpt-4o-mini)</option>
-        <option value="openrouter">OpenRouter (openai/gpt-4o-mini)</option>
-        <option value="deepseek">DeepSeek (deepseek-chat)</option>
-        <option value="groq">Groq (llama-3.3-70b-versatile)</option>
-        <option value="custom">Свой OpenAI-совместимый Endpoint</option>
-      </select>
+<div class="settings-backdrop" id="aiSettingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="settings-dialog">
+    <div class="settings-head">
+      <div>
+        <h2 id="settingsTitle">Настройки</h2>
+        <p>Параметры приложения, интеграции и пользовательские данные</p>
+      </div>
+      <div class="settings-head-actions">
+        <button type="button" class="settings-icon-btn" id="closeAiSettingsBtn" title="Закрыть настройки" aria-label="Закрыть настройки">×</button>
+      </div>
     </div>
-
-    <div class="ai-field">
-      <label for="aiApiKeyInput">API-ключ</label>
-      <input type="password" id="aiApiKeyInput" placeholder="sk-..." autocomplete="off">
+    <div class="settings-tabs" role="tablist" aria-label="Разделы настроек">
+      <button type="button" class="settings-tab active" data-settings-tab="api" role="tab">Интеграции</button>
+      <button type="button" class="settings-tab" data-settings-tab="updates" role="tab">Обновления</button>
+      <button type="button" class="settings-tab" data-settings-tab="about" role="tab">О приложении</button>
+      <button type="button" class="settings-tab" data-settings-tab="data" role="tab">Резервная копия</button>
     </div>
-
-    <div class="ai-field">
-      <label for="aiApiUrlInput">Endpoint URL</label>
-      <input type="text" id="aiApiUrlInput" value="https://api.openai.com/v1/chat/completions">
-    </div>
-
-    <div class="ai-field">
-      <label for="aiModelInput">Модель</label>
-      <input type="text" id="aiModelInput" value="gpt-4o-mini">
-    </div>
-
-    <div class="ai-status-txt" id="aiModalStatus"></div>
-
-    <div class="btn-row" style="justify-content:flex-end;margin-top:4px">
-      <button type="button" class="s-btn" id="clearAiSettingsBtn">Очистить ключ</button>
-      <button type="button" class="s-btn" id="closeAiSettingsBtn">Закрыть</button>
-      <button type="button" class="s-btn accent" id="saveAiSettingsBtn">Сохранить настройки ИИ</button>
+    <div class="settings-content">
+      <section class="settings-panel active" data-settings-panel="api" role="tabpanel">
+        <h3>Проверка и исправление текста</h3>
+        <p>Без API-ключа доступны Яндекс Спеллер и встроенный офлайн-корректор. Ключ хранится локально на этом устройстве.</p>
+        <div class="settings-field">
+          <label for="aiProviderPreset">Провайдер</label>
+          <select id="aiProviderPreset">
+            <option value="openai">OpenAI (gpt-4o-mini)</option>
+            <option value="openrouter">OpenRouter (openai/gpt-4o-mini)</option>
+            <option value="deepseek">DeepSeek (deepseek-chat)</option>
+            <option value="groq">Groq (llama-3.3-70b-versatile)</option>
+            <option value="custom">Свой OpenAI-совместимый Endpoint</option>
+          </select>
+        </div>
+        <div class="settings-field">
+          <label for="aiApiKeyInput">API-ключ</label>
+          <input type="password" id="aiApiKeyInput" placeholder="sk-..." autocomplete="off">
+        </div>
+        <div class="settings-field">
+          <label for="aiApiUrlInput">Endpoint URL</label>
+          <input type="text" id="aiApiUrlInput" value="https://api.openai.com/v1/chat/completions">
+        </div>
+        <div class="settings-field">
+          <label for="aiModelInput">Модель</label>
+          <input type="text" id="aiModelInput" value="gpt-4o-mini">
+        </div>
+        <div class="ai-status-txt" id="aiModalStatus"></div>
+        <div class="settings-actions">
+          <button type="button" class="s-btn" id="clearAiSettingsBtn">Очистить ключ</button>
+          <button type="button" class="s-btn accent" id="saveAiSettingsBtn">Сохранить интеграцию</button>
+        </div>
+      </section>
+      <section class="settings-panel" data-settings-panel="updates" role="tabpanel">
+        <h3>Версия и обновления</h3>
+        <p id="settingsUpdateStatus">Проверка релизов GitHub выполняется не чаще одного раза в сутки.</p>
+        <div class="settings-actions">
+          <button type="button" class="s-btn accent" id="settingsCheckUpdatesBtn">Проверить сейчас</button>
+          <a class="s-btn" href="https://github.com/androe123/AutoPen/releases" target="_blank" rel="noopener noreferrer">Открыть релизы</a>
+        </div>
+      </section>
+      <section class="settings-panel" data-settings-panel="about" role="tabpanel">
+        <h3>АвтоРучка для ПК</h3>
+        <p>Генератор рукописных конспектов. Изображения страниц и настройки хранятся локально; экспорт доступен в PDF, PNG, JPG и TXT.</p>
+        <div class="settings-note">Версия <strong id="settingsAppVersion">v1.2.5</strong> · Десктопное приложение на pywebview</div>
+        <div class="settings-actions">
+          <a class="s-btn" href="https://github.com/androe123/AutoPen" target="_blank" rel="noopener noreferrer">Репозиторий проекта</a>
+          <a class="s-btn" href="https://github.com/androe123/AutoPen-Android" target="_blank" rel="noopener noreferrer">АвтоРучка для Android</a>
+        </div>
+      </section>
+      <section class="settings-panel" data-settings-panel="data" role="tabpanel">
+        <h3>Резервная копия настроек</h3>
+        <p>Файл содержит параметры приложения и калибровки страниц, но не фотографии и не файлы шрифтов. Формат и версия проверяются перед импортом.</p>
+        <label class="settings-check">
+          <input type="checkbox" id="settingsIncludeApiKey">
+          <span>Я явно разрешаю включить сохранённый API-ключ в экспорт или применить ключ из импортируемого файла.</span>
+        </label>
+        <div class="settings-actions">
+          <button type="button" class="s-btn accent" id="exportSettingsBtn">Экспортировать настройки</button>
+          <button type="button" class="s-btn" id="importSettingsBtn">Импортировать настройки</button>
+          <input type="file" id="settingsImportFile" accept=".json,application/json" hidden>
+        </div>
+        <div class="settings-note">Без установленной галочки секретный ключ не будет включён в экспорт и не будет заменён при импорте.</div>
+      </section>
     </div>
   </div>
 </div>
-
-<div id="toast">Обновление актуально</div>
 
 <script>
 const GITHUB_REPO_URL = 'https://github.com/androe123/AutoPen';
 const REMOTE_MANIFEST_URL = 'https://raw.githubusercontent.com/androe123/AutoPen/main/version.json';
 
-const APP_VERSION = 'v1.2.5';
+const APP_VERSION = 'v1.2.6';
 
 let updateStatus = {
   hasUpdate: false,
   latestVersion: APP_VERSION,
   releaseUrl: `${GITHUB_REPO_URL}/releases`,
-  notes: 'Нажмите «Обновления», чтобы проверить наличие новой версии на GitHub.',
+  notes: 'Откройте настройки и выберите вкладку «Обновления», чтобы проверить наличие новой версии на GitHub.',
   checkedAt: new Date().toLocaleTimeString()
 };
 
@@ -1062,8 +1192,11 @@ function openUpdateDialog({ found, version, notes, url }) {
 
 function syncUpdateUI() {
   $('appVersionBadge').textContent = APP_VERSION;
-  $('updateTabDot').classList.toggle('show', !!updateStatus.hasUpdate);
+  $('settingsAppVersion').textContent = APP_VERSION;
   $('updateBanner').classList.toggle('show', !!updateStatus.hasUpdate);
+  $('settingsUpdateStatus').textContent = updateStatus.hasUpdate
+    ? `Доступна версия ${updateStatus.latestVersion}.`
+    : `Версия ${APP_VERSION}. ${updateStatus.checkedAt ? `Последняя проверка: ${updateStatus.checkedAt}.` : 'Проверка релизов GitHub выполняется не чаще одного раза в сутки.'}`;
   if (updateStatus.hasUpdate) {
     $('updateBannerText').textContent = `Доступно обновление ${updateStatus.latestVersion} на GitHub.`;
   }
@@ -1122,7 +1255,6 @@ async function checkForCodeUpdates(showDialogIfFound = true) {
     showCornerNotice('Обновление актуально', false);
   }
 
-  if (state.viewMode === 'updates') renderView();
 }
 
 const DEFAULT_TEXT = '';
@@ -1170,6 +1302,37 @@ function syncMeshToBase(mesh, n, base) {
   });
 }
 
+function syncBaseToMesh(base, mesh, n) {
+  if (!base || !Array.isArray(mesh) || mesh.length !== n * n) return;
+  const boundary = mesh.filter((_, idx) => {
+    const r = Math.floor(idx / n), c = idx % n;
+    return r === 0 || c === 0 || r === n - 1 || c === n - 1;
+  });
+  if (!boundary.length) return;
+  const left = Math.min(...boundary.map(p => p.x));
+  const right = Math.max(...boundary.map(p => p.x));
+  const top = Math.min(...boundary.map(p => p.y));
+  const bottom = Math.max(...boundary.map(p => p.y));
+  let newLeft = Math.max(0, Math.min(92, left));
+  let newRight = Math.max(0, Math.min(92, 100 - right));
+  if (newLeft + newRight > 92) {
+    const excess = (newLeft + newRight - 92) / 2;
+    newLeft -= excess;
+    newRight -= excess;
+  }
+  let newTop = Math.max(0, Math.min(92, top));
+  let newBottom = Math.max(0, Math.min(92, 100 - bottom));
+  if (newTop + newBottom > 92) {
+    const excess = (newTop + newBottom - 92) / 2;
+    newTop -= excess;
+    newBottom -= excess;
+  }
+  base.left = +newLeft.toFixed(1);
+  base.right = +newRight.toFixed(1);
+  base.top = +newTop.toFixed(1);
+  base.bottom = +newBottom.toFixed(1);
+}
+
 const DEFAULT_STATE = {
   schemaVersion: 2,
   text: DEFAULT_TEXT,
@@ -1203,7 +1366,7 @@ function hydrateState(raw) {
   const merged = Object.assign(base, raw);
   merged.schemaVersion = 2;
   if (typeof merged.text !== 'string') merged.text = DEFAULT_TEXT;
-  if (!['preview', 'calib', 'updates'].includes(merged.viewMode)) merged.viewMode = 'preview';
+  if (!['preview', 'calib'].includes(merged.viewMode)) merged.viewMode = 'preview';
   const cleanConfigs = {};
   if (merged.photoConfigs && typeof merged.photoConfigs === 'object') {
     Object.keys(merged.photoConfigs).forEach(k => {
@@ -1218,6 +1381,7 @@ let state = hydrateState(null);
 const photosLeft = [];
 const photosRight = [];
 let hasUnsavedChanges = false;
+let savedStateSnapshot = '';
 
 let db;
 function openDB() {
@@ -1260,28 +1424,134 @@ function idbDelete(store, key) {
 }
 
 let toastTimer;
-function showCornerNotice(msg, sticky = false) {
+let dismissedDirtyNotice = false;
+
+function hideNotification(el) {
+  if (!el) return;
+  el.classList.remove('show');
+  el.style.transition = 'opacity .18s ease, transform .18s ease';
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(8px)';
+  el.style.pointerEvents = 'none';
+  setTimeout(() => {
+    if (!el.classList.contains('show')) el.style.display = 'none';
+  }, 180);
+}
+
+function attachNotificationSwipe(el, onDismiss) {
+  if (!el || el.dataset.swipeBound === '1') return;
+  el.dataset.swipeBound = '1';
+  let startX = 0, startY = 0, dx = 0, dragging = false, usingPointer = false;
+
+  const begin = (x, y, pointer = false) => {
+    startX = x; startY = y; dx = 0; dragging = true; usingPointer = pointer;
+    el.style.transition = 'none';
+  };
+  const move = (x, y) => {
+    if (!dragging) return;
+    const dy = y - startY;
+    if (Math.abs(dy) > Math.abs(dx) && !usingPointer) return;
+    dx = x - startX;
+    el.style.transform = `translateX(${dx}px)`;
+    el.style.opacity = `${Math.max(.15, 1 - Math.abs(dx) / Math.max(180, el.offsetWidth))}`;
+  };
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    el.style.transition = 'transform .22s ease, opacity .22s ease';
+    if (Math.abs(dx) >= el.offsetWidth * 0.30) {
+      const direction = dx === 0 ? 1 : Math.sign(dx);
+      el.style.transform = `translateX(${direction * (window.innerWidth + el.offsetWidth)}px)`;
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.classList.remove('show');
+        el.style.display = 'none';
+        el.style.transform = '';
+        el.style.opacity = '';
+        el.style.transition = '';
+        if (typeof onDismiss === 'function') onDismiss();
+      }, 220);
+    } else {
+      el.style.transform = '';
+      el.style.opacity = '';
+    }
+  };
+
+  el.addEventListener('pointerdown', ev => {
+    if (ev.pointerType === 'mouse' || ev.pointerType === 'pen' || ev.pointerType === 'touch') {
+      el.setPointerCapture?.(ev.pointerId);
+      begin(ev.clientX, ev.clientY, true);
+    }
+  });
+  el.addEventListener('pointermove', ev => move(ev.clientX, ev.clientY));
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+
+  el.addEventListener('touchstart', ev => {
+    if (!ev.touches.length) return;
+    begin(ev.touches[0].clientX, ev.touches[0].clientY, false);
+  }, { passive: true });
+  el.addEventListener('touchmove', ev => {
+    if (!ev.touches.length) return;
+    move(ev.touches[0].clientX, ev.touches[0].clientY);
+  }, { passive: true });
+  el.addEventListener('touchend', end);
+  el.addEventListener('touchcancel', end);
+}
+
+function showCornerNotice(msg, sticky = false, type = '') {
   const t = $('toast');
-  t.textContent = msg;
+  const noticeType = type || (/ошиб|не удалось|пуст|нет страниц|нет фото|не загрузился|сначала|некоррект|поврежд|⚠|предупрежд/i.test(msg)
+    ? 'error'
+    : (/✔|✅|сохран|готов|исправлен|восстановлен|сброш|актуально|экспорт|импорт/i.test(msg) ? 'success' : 'info'));
+  $('toastMessage').textContent = msg;
+  t.dataset.type = noticeType;
+  t.style.transition = 'opacity .2s ease, transform .2s ease';
+  t.style.opacity = '';
+  t.style.transform = '';
+  t.style.pointerEvents = '';
+  t.style.display = 'flex';
   t.classList.add('show');
   clearTimeout(toastTimer);
   if (!sticky) {
     toastTimer = setTimeout(() => {
-      if (hasUnsavedChanges) {
-        t.textContent = '⚠ Изменения могут быть не применены, если не нажать «Сохранить»';
-        t.classList.add('show');
-      } else {
-        t.classList.remove('show');
-      }
+      hideNotification(t);
     }, 1800);
   }
 }
 
-function markDirty() {
-  hasUnsavedChanges = true;
+function getStateSnapshot(source = state) {
+  const snapshot = hydrateState(source);
+  delete snapshot.viewMode;
+  delete snapshot.activeId;
+  return JSON.stringify(snapshot);
+}
+
+function refreshDirtyState() {
+  const wasDirty = hasUnsavedChanges;
+  hasUnsavedChanges = !!savedStateSnapshot && getStateSnapshot() !== savedStateSnapshot;
   const btn = $('btnSave');
-  if (btn) btn.classList.add('dirty-pulse');
-  showCornerNotice('⚠ Изменения могут быть не применены, если не нажать «Сохранить»', true);
+  if (btn) btn.classList.toggle('dirty-pulse', hasUnsavedChanges);
+  const dirty = $('dirtyNotice');
+  if (hasUnsavedChanges && !wasDirty) {
+    dismissedDirtyNotice = false;
+    dirty.style.transition = 'opacity .2s ease, transform .2s ease';
+    dirty.style.opacity = '';
+    dirty.style.transform = '';
+    dirty.style.pointerEvents = '';
+    dirty.style.display = 'flex';
+    dirty.classList.add('show');
+  } else if (!hasUnsavedChanges) {
+    dismissedDirtyNotice = false;
+    hideNotification(dirty);
+  } else if (hasUnsavedChanges && dismissedDirtyNotice) {
+    dirty.classList.remove('show');
+    dirty.style.display = 'none';
+  }
+}
+
+function markDirty() {
+  refreshDirtyState();
 }
 
 async function saveNow() {
@@ -1289,9 +1559,11 @@ async function saveNow() {
   const serialized = JSON.stringify(payload);
   const parsed = JSON.parse(serialized);
 
+  let localSaved = false;
   try {
     localStorage.setItem(STORAGE_KEY, serialized);
     localStorage.setItem(BACKUP_KEY, serialized);
+    localSaved = true;
   } catch (e) {}
 
   if (db) {
@@ -1329,10 +1601,13 @@ async function saveNow() {
     } catch (e) {}
   }
 
-  hasUnsavedChanges = false;
-  const btn = $('btnSave');
-  if (btn) btn.classList.remove('dirty-pulse');
-  showCornerNotice(savedToDisk ? 'Сохранено на диск ✔' : 'Сохранено ✔', false);
+  if (!savedToDisk && !localSaved) {
+    showCornerNotice('Не удалось сохранить настройки. Проверьте доступ к хранилищу приложения.', false, 'error');
+    return;
+  }
+  savedStateSnapshot = getStateSnapshot(payload);
+  refreshDirtyState();
+  showCornerNotice(savedToDisk ? 'Сохранено на диск ✔' : 'Сохранено ✔', false, 'success');
 }
 
 async function loadSettings() {
@@ -1366,23 +1641,24 @@ async function loadSettings() {
   }
 
   state = hydrateState(saved);
+  state.theme = 'dark';
 }
 
 const simpleControls = ['fontSize', 'spacing', 'distortion', 'indent', 'opacity'];
 
 function applyTheme() {
-  const isDark = state.theme !== 'light';
-  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-  $('themeToggle').textContent = isDark ? '☀️ Светлая' : '🌙 Тёмная';
+  state.theme = 'dark';
+  document.documentElement.setAttribute('data-theme', 'dark');
 }
 
 function applySectionFilter(sectionName) {
   document.querySelectorAll('.nav-item').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.section === sectionName);
+    const active = btn.dataset.section === sectionName;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
   });
   document.querySelectorAll('.tool-card').forEach(card => {
-    if (sectionName === 'all') card.style.display = '';
-    else card.style.display = (card.dataset.group === sectionName) ? '' : 'none';
+    card.style.display = (card.dataset.group === sectionName) ? '' : 'none';
   });
 }
 
@@ -1404,6 +1680,125 @@ function updateLabels() {
   simpleControls.forEach(id => $('v-' + id).textContent = $(id).value);
   $('v-cLine').textContent = $('cLine').value;
 }
+
+function setSettingsTab(tabName) {
+  document.querySelectorAll('.settings-tab').forEach(tab => {
+    const active = tab.dataset.settingsTab === tabName;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+  });
+  document.querySelectorAll('.settings-panel').forEach(panel => {
+    panel.classList.toggle('active', panel.dataset.settingsPanel === tabName);
+  });
+}
+
+function downloadSettingsFile() {
+  const includeApiKey = $('settingsIncludeApiKey').checked;
+  const file = {
+    format: 'autopen-settings',
+    formatVersion: 1,
+    settings: hydrateState(state),
+    integrations: {
+      provider: localStorage.getItem('autopen_ai_preset_v1') || 'openai',
+      apiUrl: localStorage.getItem('autopen_ai_api_url_v1') || 'https://api.openai.com/v1/chat/completions',
+      model: localStorage.getItem('autopen_ai_model_v1') || 'gpt-4o-mini'
+    }
+  };
+  if (includeApiKey) {
+    const apiKey = localStorage.getItem('autopen_ai_api_key_v1');
+    if (apiKey) file.integrations.apiKey = apiKey;
+  }
+  const blob = new Blob([JSON.stringify(file, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'autopen-settings.json';
+  link.click();
+  URL.revokeObjectURL(url);
+  showCornerNotice(includeApiKey ? 'Настройки экспортированы ✔' : 'Настройки экспортированы без API-ключа ✔', false, 'success');
+}
+
+function isValidImportedSettings(settings) {
+  if (!settings || typeof settings !== 'object' || Array.isArray(settings)) return false;
+  if (settings.schemaVersion !== 2 || typeof settings.text !== 'string') return false;
+  if (!['light', 'dark'].includes(settings.theme)) return false;
+  if (!['Caveat', 'Marck Script', 'Bad Script', 'Neucha', 'Kelly Slab', 'Pacifico', 'Lobster', 'Comforter', 'Shantell Sans', 'Amatic SC', 'CustomHand'].includes(settings.font)) return false;
+  if (!Number.isFinite(settings.fontSize) || settings.fontSize < 14 || settings.fontSize > 60) return false;
+  if (!Number.isFinite(settings.spacing) || settings.spacing < -2 || settings.spacing > 8) return false;
+  if (!Number.isFinite(settings.distortion) || settings.distortion < 0 || settings.distortion > 10) return false;
+  if (!Number.isFinite(settings.indent) || settings.indent < 0 || settings.indent > 150) return false;
+  if (!Number.isFinite(settings.opacity) || settings.opacity < 0.2 || settings.opacity > 1) return false;
+  if (!/^#[0-9a-f]{6}$/i.test(settings.ink || '')) return false;
+  if (typeof settings.multiply !== 'boolean' || typeof settings.alternate !== 'boolean') return false;
+  if (!settings.photoConfigs || typeof settings.photoConfigs !== 'object' || Array.isArray(settings.photoConfigs)) return false;
+  const configKeys = Object.keys(settings.photoConfigs);
+  if (configKeys.length > 1000 || configKeys.some(key => ['__proto__', 'constructor', 'prototype'].includes(key))) return false;
+  return Object.values(settings.photoConfigs).every(cfg => {
+    if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) return false;
+    if (!['off', '3', '4'].includes(cfg.warpMode)) return false;
+    if (!cfg.base || typeof cfg.base !== 'object' || Array.isArray(cfg.base)) return false;
+    if (!['left', 'top', 'right', 'bottom', 'line'].every(k => Number.isFinite(cfg.base[k]))) return false;
+    if (['left', 'top', 'right', 'bottom'].some(k => cfg.base[k] < 0 || cfg.base[k] > 92)
+      || cfg.base.left + cfg.base.right > 92 || cfg.base.top + cfg.base.bottom > 92
+      || cfg.base.line < 16 || cfg.base.line > 90) return false;
+    const validMesh = (mesh, count) => Array.isArray(mesh) && mesh.length === count
+      && mesh.every(point => point && Number.isFinite(point.x) && Number.isFinite(point.y)
+        && point.x >= 0 && point.x <= 100 && point.y >= 0 && point.y <= 100);
+    return validMesh(cfg.mesh3, 9) && validMesh(cfg.mesh4, 16);
+  });
+}
+
+async function importSettingsFile(file) {
+  if (!file || file.size > 5 * 1024 * 1024) {
+    showCornerNotice('Файл настроек пуст или превышает 5 МБ', false, 'error');
+    return;
+  }
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!parsed || parsed.format !== 'autopen-settings' || parsed.formatVersion !== 1
+      || !isValidImportedSettings(parsed.settings)) {
+      throw new Error('Формат файла настроек не поддерживается или повреждён');
+    }
+    if (parsed.integrations !== undefined) {
+      const integration = parsed.integrations;
+      if (!integration || typeof integration !== 'object' || Array.isArray(integration)
+        || !['openai', 'openrouter', 'deepseek', 'groq', 'custom'].includes(integration.provider)
+        || typeof integration.apiUrl !== 'string' || integration.apiUrl.length > 2048
+        || typeof integration.model !== 'string' || integration.model.length > 256
+        || (integration.apiKey !== undefined && (typeof integration.apiKey !== 'string' || integration.apiKey.length > 4096))) {
+        throw new Error('Некорректный блок интеграций в файле');
+      }
+    }
+
+    state = hydrateState(parsed.settings);
+    ensureActivePhotoId();
+    if (state.font === 'CustomHand' && !$('font').querySelector('option[value="CustomHand"]')) {
+      state.font = 'Caveat';
+      state.customFontName = '';
+    }
+    if (parsed.integrations) {
+      localStorage.setItem('autopen_ai_preset_v1', parsed.integrations.provider);
+      localStorage.setItem('autopen_ai_api_url_v1', parsed.integrations.apiUrl);
+      localStorage.setItem('autopen_ai_model_v1', parsed.integrations.model);
+      if ($('settingsIncludeApiKey').checked && typeof parsed.integrations.apiKey === 'string') {
+        localStorage.setItem('autopen_ai_api_key_v1', parsed.integrations.apiKey);
+      }
+      $('aiProviderPreset').value = parsed.integrations.provider;
+      $('aiApiUrlInput').value = parsed.integrations.apiUrl;
+      $('aiModelInput').value = parsed.integrations.model;
+      $('aiApiKeyInput').value = localStorage.getItem('autopen_ai_api_key_v1') || '';
+    }
+    applyStateToControls();
+    renderPhotoLists();
+    await renderView();
+    refreshDirtyState();
+    showCornerNotice('Настройки импортированы. Нажмите «Сохранить», чтобы применить их постоянно.', false, 'success');
+  } catch (error) {
+    showCornerNotice(error.message || 'Не удалось прочитать файл настроек', false, 'error');
+  }
+}
+
 function syncInkInputs(hex) {
   const norm = (hex || '').toLowerCase();
   const preset = Array.from($('ink').options).find(o => o.value.toLowerCase() === norm);
@@ -1414,16 +1809,11 @@ function updateTabsUI() {
   const mode = state.viewMode;
   $('tabPreview').classList.toggle('active', mode === 'preview');
   $('tabCalib').classList.toggle('active', mode === 'calib');
-  $('tabUpdates').classList.toggle('active', mode === 'updates');
 
-  const isUpdates = mode === 'updates';
-  $('cardsGrid').style.display = isUpdates ? 'none' : '';
-  $('fixTextBtn').style.display = isUpdates ? 'none' : '';
+  $('cardsGrid').style.display = '';
+  $('fixTextBtn').style.display = '';
 
-  if (mode === 'updates') {
-    $('paneTitle').textContent = 'Обновления';
-    $('paneSubtitle').textContent = 'Проверка наличия новой версии на GitHub';
-  } else if (mode === 'calib') {
+  if (mode === 'calib') {
     $('paneTitle').textContent = 'Границы и сетка листа';
     $('paneSubtitle').textContent = 'Перетаскивайте рамку или узлы сетки прямо на изображении страницы';
   } else {
@@ -1734,7 +2124,7 @@ function drawPage(canvas, pageData, seedIndex, withGuides) {
   };
 
   if (withGuides) {
-    ctx.save(); ctx.strokeStyle = 'rgba(22,163,74,.55)'; ctx.lineWidth = 1 * s;
+    ctx.save(); ctx.strokeStyle = 'rgba(37,99,235,.55)'; ctx.lineWidth = 1 * s;
     const steps = warpOn ? 24 : 1;
     for (let y = lh; y <= frameH + 1; y += lh) {
       ctx.beginPath();
@@ -1863,7 +2253,7 @@ function attachCalibOverlay(wrap, photoId, redrawCanvasOnly) {
         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
         line.setAttribute('class', 'drag-line'); line.setAttribute('x1', p1.x); line.setAttribute('y1', p1.y);
         line.setAttribute('x2', p2.x); line.setAttribute('y2', p2.y);
-        line.setAttribute('stroke', 'rgba(239,68,68,0.8)'); line.setAttribute('stroke-width', '0.55');
+        line.setAttribute('stroke', 'rgba(37,99,235,0.8)'); line.setAttribute('stroke-width', '0.55');
         svg.appendChild(line); lines.push({ el: line, i1: r * n + c, i2: r * n + (c + 1) });
       }
       if (r + 1 < n) {
@@ -1871,7 +2261,7 @@ function attachCalibOverlay(wrap, photoId, redrawCanvasOnly) {
         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
         line.setAttribute('class', 'drag-line'); line.setAttribute('x1', p1.x); line.setAttribute('y1', p1.y);
         line.setAttribute('x2', p2.x); line.setAttribute('y2', p2.y);
-        line.setAttribute('stroke', 'rgba(239,68,68,0.8)'); line.setAttribute('stroke-width', '0.55');
+        line.setAttribute('stroke', 'rgba(37,99,235,0.8)'); line.setAttribute('stroke-width', '0.55');
         svg.appendChild(line); lines.push({ el: line, i1: r * n + c, i2: (r + 1) * n + c });
       }
     }
@@ -1921,6 +2311,7 @@ function attachCalibOverlay(wrap, photoId, redrawCanvasOnly) {
           mesh[nodeIdx].x = +Math.max(0, Math.min(100, snapshot[nodeIdx].x + dx)).toFixed(2);
           mesh[nodeIdx].y = +Math.max(0, Math.min(100, snapshot[nodeIdx].y + dy)).toFixed(2);
         }
+        syncBaseToMesh(cfg.base, mesh, n);
         syncOverlayPos();
         if (!rafId) {
           rafId = requestAnimationFrame(() => { rafId = null; redrawCanvasOnly(); });
@@ -1943,14 +2334,6 @@ function attachCalibOverlay(wrap, photoId, redrawCanvasOnly) {
 
   lines.forEach(item => attachDragToTarget(item.el, 'all', -1));
   nodes.forEach(item => attachDragToTarget(item.el, item.isCenter ? 'all' : 'point', item.idx));
-}
-
-function createBottomSaveBar(labelText) {
-  const bar = document.createElement('div'); bar.className = 'bottom-save-box';
-  const info = document.createElement('span'); info.className = 'hint-txt'; info.textContent = labelText;
-  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 's-btn green';
-  btn.textContent = '💾 Сохранить'; btn.onclick = () => saveNow();
-  bar.appendChild(info); bar.appendChild(btn); return bar;
 }
 
 let renderToken = 0;
@@ -1997,7 +2380,6 @@ async function renderUpdatesMode(token) {
     });
   };
 
-  box.appendChild(createBottomSaveBar('Настройки сохраняются локально на ПК'));
 }
 
 async function renderPreviewMode(token) {
@@ -2037,7 +2419,6 @@ async function renderPreviewMode(token) {
     bar.appendChild(actions); wrap.appendChild(canvasWrap); wrap.appendChild(bar); box.appendChild(wrap);
   });
 
-  box.appendChild(createBottomSaveBar('Изменения могут быть не применены, если не нажать «Сохранить»'));
 }
 
 async function renderCalibMode(token) {
@@ -2049,7 +2430,6 @@ async function renderCalibMode(token) {
     const empty = document.createElement('div'); empty.className = 'section-banner';
     empty.textContent = 'Загрузите левые или правые фотографии страниц, чтобы настроить границы и сетку.';
     box.appendChild(empty);
-    box.appendChild(createBottomSaveBar('Изменения могут быть не применены, если не нажать «Сохранить»'));
     return;
   }
 
@@ -2061,8 +2441,9 @@ async function renderCalibMode(token) {
 
   groups.forEach(group => {
     if (!group.list.length) return;
+    const groupWrap = document.createElement('div'); groupWrap.className = 'page-group';
     const banner = document.createElement('div'); banner.className = 'section-banner'; banner.textContent = group.title;
-    box.appendChild(banner);
+    groupWrap.appendChild(banner);
 
     group.list.forEach((photo, i) => {
       const seedIdx = seedCounter++, cfg = getPhotoConfig(photo.id);
@@ -2109,19 +2490,18 @@ async function renderCalibMode(token) {
       };
       actions.appendChild(resetBtn);
 
-      bar.appendChild(actions); wrap.appendChild(canvasWrap); wrap.appendChild(bar); box.appendChild(wrap);
+      bar.appendChild(actions); wrap.appendChild(canvasWrap); wrap.appendChild(bar); groupWrap.appendChild(wrap);
     });
+    box.appendChild(groupWrap);
   });
 
-  box.appendChild(createBottomSaveBar('Изменения могут быть не применены, если не нажать «Сохранить»'));
 }
 
 async function renderView() {
   const token = ++renderToken;
   await ensureFont();
   if (token !== renderToken) return;
-  if (state.viewMode === 'updates') await renderUpdatesMode(token);
-  else if (state.viewMode === 'calib') await renderCalibMode(token);
+  if (state.viewMode === 'calib') await renderCalibMode(token);
   else await renderPreviewMode(token);
 }
 
@@ -2193,26 +2573,67 @@ async function exportSelectedFormat() {
 }
 
 function bindEvents() {
-  $('themeToggle').onclick = () => {
-    state.theme = state.theme === 'light' ? 'dark' : 'light';
-    applyTheme(); markDirty();
+  attachNotificationSwipe($('toast'), () => {
+    clearTimeout(toastTimer);
+  });
+  $('toastDismiss').onclick = () => {
+    if ($('toast').dataset.type === 'warning') dismissedDirtyNotice = true;
+    hideNotification($('toast'));
+    clearTimeout(toastTimer);
   };
+  $('dirtyNoticeDismiss').onclick = () => {
+    dismissedDirtyNotice = true;
+    hideNotification($('dirtyNotice'));
+  };
+  $('openSettingsBtn').onclick = () => {
+    $('aiProviderPreset').value = localStorage.getItem('autopen_ai_preset_v1') || 'openai';
+    $('aiApiKeyInput').value = localStorage.getItem('autopen_ai_api_key_v1') || '';
+    $('aiApiUrlInput').value = localStorage.getItem('autopen_ai_api_url_v1') || 'https://api.openai.com/v1/chat/completions';
+    $('aiModelInput').value = localStorage.getItem('autopen_ai_model_v1') || 'gpt-4o-mini';
+    $('aiModalStatus').textContent = $('aiApiKeyInput').value
+      ? 'Ключ сохранён локально ✔'
+      : 'Ключ не задан (будет работать офлайн-режим)';
+    setSettingsTab('api');
+    $('aiSettingsModal').classList.add('show');
+    document.querySelector('.settings-tab.active').focus();
+  };
+  $('closeAiSettingsBtn').onclick = () => {
+    $('aiSettingsModal').classList.remove('show');
+    $('openSettingsBtn').focus();
+  };
+  document.querySelectorAll('.settings-tab').forEach(tab => {
+    tab.addEventListener('click', () => setSettingsTab(tab.dataset.settingsTab));
+    tab.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      const tabs = Array.from(document.querySelectorAll('.settings-tab'));
+      const index = tabs.indexOf(tab);
+      const next = e.key === 'Home' ? 0
+        : e.key === 'End' ? tabs.length - 1
+        : (index + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      setSettingsTab(tabs[next].dataset.settingsTab);
+      tabs[next].focus();
+    });
+  });
+  $('aiSettingsModal').addEventListener('click', e => {
+    if (e.target === $('aiSettingsModal')) $('aiSettingsModal').classList.remove('show');
+  });
+  $('settingsCheckUpdatesBtn').onclick = () => checkForCodeUpdates(true);
+  $('exportSettingsBtn').onclick = downloadSettingsFile;
+  $('importSettingsBtn').onclick = () => $('settingsImportFile').click();
+  $('settingsImportFile').addEventListener('change', async e => {
+    await importSettingsFile(e.target.files[0]);
+    e.target.value = '';
+  });
 
   document.querySelectorAll('.nav-item').forEach(btn => {
     btn.addEventListener('click', () => {
-      if (state.viewMode === 'updates') {
-        state.viewMode = 'preview';
-        updateTabsUI();
-        renderView();
-      }
       applySectionFilter(btn.dataset.section);
     });
   });
 
   $('tabPreview').onclick = () => { state.viewMode = 'preview'; updateTabsUI(); renderView(); };
   $('tabCalib').onclick   = () => { state.viewMode = 'calib';   updateTabsUI(); renderView(); };
-  $('tabUpdates').onclick = () => { state.viewMode = 'updates'; updateTabsUI(); renderView(); };
-
   $('closeUpdateModalBtn').onclick = () => $('updateModal').classList.remove('show');
   $('updateModal').onclick = e => { if (e.target.id === 'updateModal') e.currentTarget.classList.remove('show'); };
   $('openUpdateModalFromBannerBtn').onclick = () => openUpdateDialog({
@@ -2316,6 +2737,7 @@ function bindEvents() {
       saveNow();
     } else if (e.key === 'Escape') {
       $('updateModal').classList.remove('show');
+      $('aiSettingsModal').classList.remove('show');
     }
   });
 
@@ -2338,6 +2760,7 @@ function bindEvents() {
   }
 
   await loadSettings();
+  applySectionFilter('text');
 
   let recs = db ? await idbGetAll('photos') : [];
   if (!recs.length) {
@@ -2371,7 +2794,11 @@ function bindEvents() {
   }
   if (state.font === 'CustomHand' && !cf) state.font = 'Caveat';
 
+  getPhotoConfig(null);
+  getAllPhotos().forEach(photo => getPhotoConfig(photo.id));
   applyStateToControls();
+  savedStateSnapshot = getStateSnapshot();
+  hasUnsavedChanges = false;
   renderPhotoLists();
   bindEvents();
   await renderView();
@@ -2496,7 +2923,6 @@ function bindEvents() {
   };
 
   const aiModal = document.getElementById('aiSettingsModal');
-  const openAiBtn = document.getElementById('openAiSettingsBtn');
   const closeAiBtn = document.getElementById('closeAiSettingsBtn');
   const saveAiBtn = document.getElementById('saveAiSettingsBtn');
   const clearAiBtn = document.getElementById('clearAiSettingsBtn');
@@ -2528,12 +2954,6 @@ function bindEvents() {
     });
   }
 
-  if (openAiBtn && aiModal) {
-    openAiBtn.addEventListener('click', () => {
-      loadAiConfigToUI();
-      aiModal.classList.add('show');
-    });
-  }
   if (closeAiBtn && aiModal) {
     closeAiBtn.addEventListener('click', () => aiModal.classList.remove('show'));
   }
@@ -2708,18 +3128,20 @@ function bindEvents() {
   });
 })();
 (function initTermsGate() {
-  const TERMS_KEY = 'autopen_terms_accepted_v1';
+  const TERMS_KEY = 'autopen_terms_accepted_version';
 
   const modal = document.getElementById('terms-modal');
   const checkbox = document.getElementById('terms-agree-checkbox');
   const acceptBtn = document.getElementById('terms-accept-btn');
   const link = document.getElementById('terms-link');
+  const storageError = document.getElementById('terms-storage-error');
+  const appShell = document.querySelector('.shell');
 
   if (!modal || !checkbox || !acceptBtn) return;
 
   let isAccepted = false;
   try {
-    isAccepted = localStorage.getItem(TERMS_KEY) === 'true';
+    isAccepted = localStorage.getItem(TERMS_KEY) === APP_VERSION;
   } catch (_) {
     isAccepted = false;
   }
@@ -2731,6 +3153,7 @@ function bindEvents() {
 
   modal.hidden = false;
   document.documentElement.style.overflow = 'hidden';
+  if (appShell) appShell.inert = true;
 
   checkbox.addEventListener('change', () => {
     acceptBtn.disabled = !checkbox.checked;
@@ -2751,11 +3174,16 @@ function bindEvents() {
     if (!checkbox.checked) return;
 
     try {
-      localStorage.setItem(TERMS_KEY, 'true');
-    } catch (_) {}
+      localStorage.setItem(TERMS_KEY, APP_VERSION);
+    } catch (error) {
+      if (storageError) storageError.hidden = false;
+      console.error('Не удалось сохранить версию принятия условий пользования.', error);
+      return;
+    }
 
     modal.hidden = true;
     document.documentElement.style.overflow = '';
+    if (appShell) appShell.inert = false;
   });
 })();
 </script>

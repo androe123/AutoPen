@@ -74,6 +74,8 @@ def watch_updates(window):
 
 if __name__ == "__main__":
     html_path = Path(get_base_dir()) / "index.html"
+    webview_storage_dir = os.path.join(get_app_data_dir(), "webview")
+    os.makedirs(webview_storage_dir, exist_ok=True)
     api = DesktopApi()
     window = webview.create_window(
         "АвтоРучка",
@@ -82,8 +84,8 @@ if __name__ == "__main__":
         height=820,
         min_size=(900, 600),
         js_api=api,
-        background_color="#0c0e1a",
+        background_color="#111215",
     )
     t = threading.Thread(target=watch_updates, args=(window,), daemon=True)
     t.start()
-    webview.start(debug=False, private_mode=False)
+    webview.start(debug=False, private_mode=False, storage_path=webview_storage_dir)
